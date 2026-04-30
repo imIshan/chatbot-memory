@@ -3,12 +3,6 @@ from ollama import Client
 
 client = Client(host=OLLAMA_BASE_URL)
 
-def ask_ollama(user_message: str) -> str:
-    response = client.chat(model=OLLAMA_MODEL, 
-                           messages=[
-                               {
-                                   'role': 'user',
-                                    'content' : user_message
-                               }
-                           ])
+def chat_with_ollama(messages: list[dict]) -> str:
+    response = client.chat(model=OLLAMA_MODEL, messages=messages)
     return response['message']['content']
